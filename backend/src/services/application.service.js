@@ -12,7 +12,8 @@ export const ApplicationService = {
     if (data.userId !== undefined && data.userId !== userId) {
       throw new ForbiddenError("Access denied.");
     }
-    const { userId: _ignoredUserId, ...safeData } = data;
+    // only copy over the job fields, same allowlist as updates
+    const safeData = toApplicationUpdateDTO(data);
     return ApplicationRepository.create({ userId, ...safeData });
   },
 
