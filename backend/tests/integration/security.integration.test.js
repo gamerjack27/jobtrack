@@ -73,4 +73,19 @@ describe("Security and Authorization Integration Tests", () => {
     expect(res.body.userId).not.toBe("hacked-user-id-9999");
     expect(res.body.userId).toBe(userA.id); // userA is now properly defined from fixture
   });
+  it("should ignore server-controlled fields like id and createdAt on create", async () => {
+    const res = await request(app)
+      .post("/api/applications")
+      .set("Authorization", `Bearer ${tokenUserA}`)
+      .send({
+        company: "Acme",
+        jobTitle: "Intern",
+        id: "11111111-1111-1111-1111-111111111111",
+        createdAt: "2000-01-01T00:00:00.000Z",
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.id).not.toBe("11111111-1111-1111-1111-111111111111");
+    expect(new Date(res.body.createdAt).getFullYear()).not.toBe(2000);
+  });
 });
