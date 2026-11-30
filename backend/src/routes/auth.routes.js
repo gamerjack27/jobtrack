@@ -36,7 +36,7 @@ router.post("/auth/login", authRateLimiter, async (req, res, next) => {
   }
 });
 
-router.post("/auth/refresh", (req, res, next) => {
+router.post("/auth/refresh", (req, res) => {
   try {
     const tokens = AuthService.refreshToken(req.body.refreshToken);
     res.status(200).json(tokens);

@@ -53,6 +53,9 @@ jobs:
       - name: Install backend dependencies
         run: npm ci
         working-directory: backend
+      - name: Lint backend
+        run: npm run lint
+        working-directory: backend
       - name: Generate Prisma client
         run: npx prisma generate
         working-directory: backend

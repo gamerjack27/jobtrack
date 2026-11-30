@@ -8,6 +8,7 @@
     "dev": "node --watch --env-file=.env src/index.js",
     "start": "node src/index.js",
     "test": "node --experimental-vm-modules --env-file=.env.test node_modules/jest/bin/jest.js --detectOpenHandles --forceExit --runInBand",
+    "lint": "eslint .",
     "test:coverage": "node --experimental-vm-modules --env-file=.env.test node_modules/jest/bin/jest.js --coverage --detectOpenHandles --forceExit --runInBand"
   },
   "keywords": [],
@@ -28,6 +29,9 @@
     "prisma": "^7.10.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.0"

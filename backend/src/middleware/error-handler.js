@@ -1,4 +1,4 @@
-export function errorHandler(err, req, res, next) {
+export function errorHandler(err, req, res, _next) {
 // fix: never expose stack traces or internal error details to the client in production — log them internally instead
     console.error(err);
     const isProd = process.env.NODE_ENV === "production";
