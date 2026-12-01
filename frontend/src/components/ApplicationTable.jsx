@@ -235,8 +235,8 @@ function ApplicationTable({ authFetch }) {
           onChange={(e) => table.getColumn("status")?.setFilterValue(e.target.value || undefined)}
           className="px-3 py-2 border border-gray-300 rounded"
         >
-          <option value="">All statuses</option>
-          <option value="WISHLIST">Wishlist</option>
+          <option value="">All Statuses</option>
+          <option value="WISHLIST">Bookmarked</option>
           <option value="APPLIED">Applied</option>
           <option value="INTERVIEWING">Interviewing</option>
           <option value="OFFERED">Offer</option>
