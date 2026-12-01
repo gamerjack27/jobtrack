@@ -39,7 +39,7 @@ To prevent test pollution and non-deterministic behavior, automated backend test
 ### CI/CD, Linting & Stress Verification
 - **Pull Request & Branch Protection Gates:** GitHub Actions runs lint, test, audit, and build checks on PRs and pushes; branch protection on `main` blocks merges when required checks fail.
 - **CD & Uptime Monitoring:** Container builds/pushes and Render staging/production deployment workflows run cleanly, paired with scheduled uptime checks and manual promotion to production.
-- **k6 Stress Test (`health-stress.k6.js`):** Executed against staging (`[staging URL]`) to capture virtual-user concurrency, request latency (`avg`, `med`, `p95`, `max`), error rate, and Render free-tier cold-start behavior (`[insert k6 summary numbers]`).
+- **k6 Stress Test (`health-stress.k6.js`):** Run against staging (`https://jobtrack-staging-qdnl.onrender.com`), ramping up to 300 virtual users over 2 minutes against `/api/health`. Results: 11,378 requests (about 94/s), 0% failed, avg 118.81 ms, median 88.3 ms, p95 328.18 ms, max 732.62 ms. Staging was woken up before the run, so cold-start time isn't included.
 
 ## 4. Security & OWASP Hardening Verification
 | Control | Implementation | Verification Method |
