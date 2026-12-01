@@ -1,3 +1,6 @@
+**Live App:** `https://jobtrack-frontend-mviz.onrender.com/`  
+**Version:** `v1.0` (`milestone-3`)
+
 # JobTrack
 
 JobTrack is a web-based job and internship application management platform that helps candidates organize, track, and analyze their career search across all employment sectors. It replaces fragmented spreadsheets with a clean, list-based application status board, interview tracking, and centralized notes.
@@ -55,7 +58,7 @@ Make sure the password matches what you put in `DATABASE_URL`.
 Run the migrations, generate the Prisma client, and seed the database:
 
 ```bash
-npx prisma migrate deploy
+npx prisma migrate deploy --config prisma7.config.ts
 npx prisma generate
 npx prisma db seed
 ```
@@ -117,6 +120,9 @@ There is a pre-seeded account with these details:
     Password: password123
     Applications: 12 Total Applications (3 Bookmarked, 3 Applied, 2 Interviewing, 2 Offered, 2 Rejected)
 
+To seed or reset the demo account on a live/external PostgreSQL database (such as `jobtrack-db` on Render) from `backend/`:
+    DATABASE_URL="<external-database-url>" npx prisma db seed
+
 ## Verification Steps
 
 Use this checklist to confirm everything works end to end.
@@ -157,3 +163,10 @@ Prioritized user stories for the MVP, in build order.
 7. Analytics dashboard (post-MVP)
 8. Google Calendar integration (post-MVP)
 9. Custom tags/categories (post-MVP)
+
+## Known Limitations
+
+- Render free-tier cold starts: Backend services on Render's free tier spin down after inactivity, so the initial request can take up to ~50–60 seconds.
+- Shared database & free-tier limits: Staging and production share a single free-tier PostgreSQL instance (`jobtrack-db`), which is subject to provider limits/expiration and does not include automatic backups unless configured manually with `pg_dump`.
+- Demo account: Because `demo@example.com` is documented for access, any sample edits made while testing can be reset by re-running the seed script.
+- Dependencies: High-severity `npm audit` issues are blocked in CI, while minor advisories confined to dev dependencies are documented rather than force-broken.
