@@ -72,34 +72,33 @@ npm run dev
 You should see `JobTrack API listening on port 5000`.
 
 ### Running Tests (Backend)
-All commands are run from the `backend/` folder.
+All commands are run from the `backend/` folder. The test database settings are already in `backend/.env.test`, so there's nothing to copy or fill in.
 
-1. Copy .env.test.example to .env.test:
-    cp .env.test.example .env.test
+1. Start a Postgres test database on port 5433 (first time only):
+    ```bash
+    docker run -d --name jobtrack-test-db -e POSTGRES_USER=jobtrack -e POSTGRES_PASSWORD=jobtrack_dev -e POSTGRES_DB=jobtrack_test -p 5433:5432 postgres:16
+    ```
+    After restarting your computer, start it again with `docker start jobtrack-test-db`.
 
-2. Start a Postgres test database on port 5433 (first time only). Use the same user, password, and database name as `DATABASE_URL` in .env.test:
-    docker run -d --name jobtrack-test-db -e POSTGRES_USER=<user> -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=jobtrack_test -p 5433:5432 postgres:16
-
-    After restarting your computer, start it again with:
-    docker start jobtrack-test-db
-
-    (If you already run Postgres locally on port 5433, you can skip this and create the database with:
-    psql -U postgres -p 5433 -c "CREATE DATABASE jobtrack_test;")
-
-3. Install dependencies and generate the Prisma client:
+2. Install dependencies and generate the Prisma client:
+    ```bash
     npm install
     npx prisma generate
+    ```
 
-4. Run Prisma migrations against the test database using the config file:
-    DATABASE_URL="postgresql://<user>:<password>@localhost:5433/jobtrack_test" npx prisma migrate deploy --config prisma7.config.ts
+3. Create the tables in the test database:
+    ```bash
+    DATABASE_URL="postgresql://jobtrack:jobtrack_dev@localhost:5433/jobtrack_test" npx prisma migrate deploy --config prisma7.config.ts
+    ```
 
-    Make sure <user> and <password> match the ones in .env.test
-
-5. Run the test suite:
+4. Run the tests and the coverage report:
+    ```bash
     npm test
-
-6. Run the coverage report:
     npm run test:coverage
+    ```
+
+The tests refuse to run against any database whose URL doesn't contain "test", so they can't wipe your development database.
+
 ### 3. Frontend setup
 
 In a separate terminal:
